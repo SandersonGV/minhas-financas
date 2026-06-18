@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { useInvestmentHoldings, useAddHolding, useDeleteHolding, useInvestmentFiis } from '../../hooks/useInvestments'
-import type { InvestmentHolding } from '../../lib/types'
 import { HoldingsSkeleton } from '../Skeleton'
 
 export default function HoldingsSection() {

@@ -108,7 +108,7 @@ export function useCreateExpense() {
 
       return expense
     },
-    onSuccess: (_data, vars) => {
+    onSuccess: (_data) => {
       toast('Despesa criada com sucesso!', 'success')
       qc.invalidateQueries({ queryKey: ['expenses'] })
       qc.invalidateQueries({ queryKey: ['statement'] })

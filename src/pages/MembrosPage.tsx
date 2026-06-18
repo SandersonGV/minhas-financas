@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { useMyGroup, useCreateGroup, useRemoveMember, useCreateInvite, useLeaveGroup, useUpdateGroupName } from '../hooks/useGroup'
 import { useAuthStore } from '../stores/authStore'
 import { toast } from '../lib/toast'
@@ -13,7 +12,6 @@ export default function MembrosPage() {
   const leaveGroup = useLeaveGroup()
   const updateName = useUpdateGroupName()
   const user = useAuthStore((s) => s.user)
-  const navigate = useNavigate()
 
   const [groupName, setGroupName] = useState('')
   const [editingName, setEditingName] = useState(false)

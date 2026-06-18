@@ -45,16 +45,12 @@ function fmtNum(v: number): string {
   return `R$ ${intFormatted},${decPart}`
 }
 
-function fmtCsv(v: number): string {
-  return (v / 100).toFixed(2).replace('.', ',')
-}
-
 function monthLabel(ym: string): string {
   const [y, m] = ym.split('-').map(Number)
   return `${MONTH_NAMES[m - 1]} ${y}`
 }
 
-function filterLines(lines: ExportLine[], memberMap: Record<string, string>, includeIndividual: boolean) {
+function filterLines(lines: ExportLine[], _memberMap: Record<string, string>, includeIndividual: boolean) {
   if (includeIndividual) return lines
   return lines.filter((l) => {
     const active = Object.keys(l.amountByMember).filter((mid) => l.amountByMember[mid] > 0)
@@ -125,7 +121,7 @@ function summaryRows(lines: ExportLine[], memberMap: Record<string, string>) {
     const monthLines = byMonth[month]
     const monthTotal = monthLines.reduce((s, l) => s + Object.values(l.amountByMember).reduce((a, v) => a + v, 0), 0)
     const monthPaid = monthLines.reduce(
-      (s, l) => s + Object.entries(l.amountByMember).reduce((a, [mid, v]) => a + (l.payments[mid]?.is_paid ? v : 0), 0),
+      (s, l) => s + Object.entries(l.amountByMember).reduce((a, [mid, v]) => a + (l.payments[mid]?.isPaid ? v : 0), 0),
       0,
     )
     const memberTotals: Record<string, number> = {}

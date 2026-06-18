@@ -1,4 +1,4 @@
-import { useInvestmentFiis, useInvestmentHoldings, useFetchPrices } from '../hooks/useInvestments'
+import { useInvestmentFiis, useFetchPrices } from '../hooks/useInvestments'
 import FiiListSection from '../components/investments/FiiListSection'
 import HoldingsSection from '../components/investments/HoldingsSection'
 import ProjectionSection from '../components/investments/ProjectionSection'
@@ -16,7 +16,6 @@ function timeAgo(dateStr: string): string {
 
 export default function InvestimentosPage() {
   const { data: fiis, isLoading: fiisLoading } = useInvestmentFiis()
-  const { data: holdings, isLoading: holdingsLoading } = useInvestmentHoldings()
   const fetchPrices = useFetchPrices()
 
   const lastUpdate = fiis?.reduce<string | null>((latest, f) => {
@@ -24,7 +23,7 @@ export default function InvestimentosPage() {
     return latest
   }, null)
 
-  if (fiisLoading && holdingsLoading) {
+  if (fiisLoading) {
     return (
       <div className="space-y-6">
         <Skeleton className="h-8 w-48" />

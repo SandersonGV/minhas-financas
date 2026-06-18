@@ -203,7 +203,7 @@ export function computeProjection(
   years: number,
   reinvest: boolean,
 ): ProjectionYear[] {
-  const activeFiis = fiis.filter((f) => f.price != null && f.price > 0 && f.dividend != null)
+  const activeFiis = fiis.filter((f): f is typeof f & { price: number; dividend: number } => f.price != null && f.price > 0 && f.dividend != null)
   if (activeFiis.length === 0) return []
 
   const totalAlloc = activeFiis.reduce((s, f) => s + f.allocation_pct, 0)

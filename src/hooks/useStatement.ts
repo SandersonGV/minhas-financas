@@ -1,6 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { supabase } from '../lib/supabase'
-import { useMyGroup } from './useGroup'
 import { toast } from '../lib/toast'
 import type { Expense, Payment, Statement, StatementLine } from '../lib/types'
 
@@ -9,7 +8,6 @@ function statementKey(groupId: string | undefined, month: string) {
 }
 
 export function useStatement(groupId: string | undefined, month: string) {
-  const { data: group } = useMyGroup()
 
   return useQuery({
     queryKey: statementKey(groupId, month),

@@ -108,7 +108,7 @@ export default function ProjectionSection() {
               <YAxis stroke="#8b8b9e" fontSize={12} tickFormatter={(v: number) => `R$${(v / 1000).toFixed(0)}k`} />
               <Tooltip
                 contentStyle={{ background: '#1a1a22', border: '1px solid rgba(139,139,158,0.2)', borderRadius: '0.75rem', fontSize: '0.875rem' }}
-                formatter={(value: number) => `R$ ${value.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`}
+                formatter={(value) => [`R$ ${(value ?? 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`, '']}
               />
               <Legend />
               <Area type="monotone" dataKey="Valor total" stroke="#6366f1" fill="url(#colorValue)" strokeWidth={2} />
